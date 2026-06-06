@@ -1,3 +1,6 @@
+import { addItem } from "../store/cart-slice";
+import { useCartDispath } from "../utils/hook";
+
 type ProductProps = {
   id: string;
   image: string;
@@ -7,12 +10,16 @@ type ProductProps = {
 };
 
 export default function Product({
+  id,
   image,
   title,
   price,
   description,
 }: ProductProps) {
-  function handleAddToCart() {}
+  const dispatch = useCartDispath();
+  function handleAddToCart() {
+    dispatch(addItem({ id, title, price }));
+  }
 
   return (
     <article className="product">
